@@ -1,0 +1,324 @@
+@import "tailwindcss";
+
+@theme {
+  --color-felt-950: #070605;
+  --color-felt-900: #100e0c;
+  --color-felt-800: #1a1714;
+  --color-felt-700: #2a2622;
+  --color-felt-600: #3a342c;
+  --color-wood-950: #140b06;
+  --color-wood-900: #24160d;
+  --color-wood-700: #4a2e1a;
+  --color-gold-300: #f3e0b0;
+  --color-gold-400: #e4c48a;
+  --color-gold-500: #c6a15a;
+  --color-ink: #f4efe6;
+  --color-ink-muted: #b3a898;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  --font-display: var(--font-cinzel), "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+
+  --shadow-card: 0 6px 18px -6px rgb(0 0 0 / 0.6), 0 2px 4px rgb(0 0 0 / 0.35);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: var(--color-felt-950);
+  color: var(--color-ink);
+}
+
+body {
+  background-image: radial-gradient(ellipse at 50% 20%, #1c1814 0%, #0c0a08 55%, #070605 100%);
+  background-attachment: fixed;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+  /* Superficie de fieltro con grano sutil. */
+  .felt {
+    background-color: var(--color-felt-800);
+    background-image:
+      radial-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+      radial-gradient(ellipse at center, rgb(255 255 255 / 0.05), transparent 70%);
+    background-size: 3px 3px, 100% 100%;
+    box-shadow: inset 0 0 60px rgb(0 0 0 / 0.55);
+  }
+
+  /* Paño de mesa para el hero: fieltro verde oscuro con viñeta y marco de madera. */
+  .felt-hero {
+    background-color: #0f2a1f;
+    background-image:
+      radial-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+      radial-gradient(ellipse at 50% 35%, rgb(64 120 88 / 0.35), transparent 65%),
+      radial-gradient(ellipse at 50% 120%, rgb(0 0 0 / 0.6), transparent 60%);
+    background-size: 3px 3px, 100% 100%, 100% 100%;
+    border: 1px solid rgb(228 196 138 / 0.25);
+    box-shadow:
+      0 0 0 6px var(--color-wood-900),
+      0 0 0 7px rgb(228 196 138 / 0.25),
+      0 24px 60px -12px rgb(0 0 0 / 0.8),
+      inset 0 0 80px rgb(0 0 0 / 0.55);
+  }
+
+  .table-rim {
+    border: 10px solid var(--color-wood-700);
+    box-shadow:
+      0 0 0 2px var(--color-wood-950),
+      0 20px 50px -10px rgb(0 0 0 / 0.7),
+      inset 0 0 0 2px rgb(0 0 0 / 0.35);
+  }
+
+  .panel {
+    background-color: rgb(12 10 8 / 0.72);
+    border: 1px solid rgb(255 244 220 / 0.08);
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(10px);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    border-radius: 999px;
+    padding: 0.4rem 0.8rem;
+    font-weight: 550;
+    font-size: 0.8125rem;
+    letter-spacing: 0.01em;
+    line-height: 1.25rem;
+    transition: background-color 120ms, opacity 120ms, transform 80ms;
+    user-select: none;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background-color: var(--color-gold-400);
+    color: var(--color-wood-950);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-gold-300);
+  }
+  .btn-ghost {
+    background-color: rgb(12 10 8 / 0.55);
+    color: var(--color-ink);
+    border: 1px solid rgb(255 244 220 / 0.12);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background-color: rgb(255 244 220 / 0.1);
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.625rem;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    background-color: rgb(0 0 0 / 0.35);
+    padding: 0.5rem 0.75rem;
+    color: var(--color-ink);
+    font-size: 1rem;
+  }
+  .field:focus {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 1px;
+  }
+  .label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+}
+
+@keyframes turn-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px var(--color-gold-400), 0 0 18px 2px rgb(230 192 104 / 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 2px var(--color-gold-300), 0 0 28px 6px rgb(230 192 104 / 0.55);
+  }
+}
+
+.turn-glow {
+  animation: turn-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes dice-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-8deg);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1.08) rotate(2deg);
+  }
+  25%,
+  85% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.dice-pop {
+  animation: dice-pop 4.5s ease-out both;
+}
+
+/* Carta que llega a una zona (jugada, robada, movida). */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card-in {
+  animation: card-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+/* La vida cambió: el número late una vez. */
+@keyframes life-bump {
+  0% {
+    transform: scale(1.18);
+    color: var(--color-gold-300);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.life-bump {
+  animation: life-bump 280ms ease-out;
+}
+
+/* Hoja inferior al abrirse. */
+@keyframes sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.sheet-in {
+  animation: sheet-in 200ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dice-pop,
+  .card-in,
+  .life-bump,
+  .sheet-in {
+    animation: none;
+  }
+  .turn-glow {
+    animation: none;
+    box-shadow: 0 0 0 2px var(--color-gold-400);
+  }
+}
+
+/* Portada: el texto del hero sube al cargar. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise-in {
+  animation: rise-in 600ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Fondo de la portada mientras carga la escena 3D. */
+.hero-glow {
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 55%, rgb(40 110 76 / 0.35), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 70% 40%, rgb(228 196 138 / 0.12), transparent 70%);
+}
+
+.fade-in {
+  animation: fade-in 1200ms ease-out both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Brillo que recorre el dorado del titular. */
+.shimmer-gold {
+  background: linear-gradient(100deg, var(--color-gold-500) 20%, #fff6dc 45%, var(--color-gold-300) 55%, var(--color-gold-500) 80%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 0% 0;
+  }
+}
+
+/* El botón principal respira despacio para llamar la atención. */
+.btn-glow {
+  animation: btn-glow 3s ease-in-out infinite;
+}
+
+@keyframes btn-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(228 196 138 / 0), 0 8px 30px -10px rgb(228 196 138 / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(228 196 138 / 0.12), 0 8px 40px -6px rgb(228 196 138 / 0.7);
+  }
+}
+
+/* Portada en pausa: también se detienen el brillo del titular y del botón. */
+[data-calm] .shimmer-gold,
+[data-calm] .btn-glow {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in,
+  .fade-in,
+  .shimmer-gold,
+  .btn-glow {
+    animation: none;
+  }
+}
